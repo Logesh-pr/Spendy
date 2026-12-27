@@ -7,6 +7,7 @@ import {
   Platform,
   TouchableOpacity,
   Pressable,
+  Alert,
 } from "react-native";
 import { Image } from "expo-image";
 import { Ionicons, Feather } from "@expo/vector-icons";
@@ -21,8 +22,16 @@ const signup = () => {
   const { signUp } = useSignUp();
   const [loading, setLoading] = useState(false);
 
-  const { control, handleSubmit } = useForm({
+  const {
+    control,
+    handleSubmit,
+    setError,
+    formState: { errors },
+  } = useForm({
     resolver: zodResolver(signupSchema),
+
+    mode: "onSubmit",
+    reValidateMode: "onChange",
     defaultValues: {
       name: "",
       email: "",
@@ -34,6 +43,7 @@ const signup = () => {
   const onSubmit = async (values) => {
     try {
       setLoading(true);
+
       const parts = values.name.trim().split(/\s+/);
 
       const firstName = parts[0];
@@ -41,7 +51,7 @@ const signup = () => {
 
       const { error } = await signUp.password({
         firstName,
-        lastName,
+        ...(lastName && { lastName }),
         emailAddress: values.email,
         password: values.password,
       });
@@ -57,14 +67,21 @@ const signup = () => {
         throw verificationError;
       }
 
-      router.push("/(auth)/verify-email");
+      router.push("/(auth)/verifyEmail");
     } catch (error) {
-      Alert.alert(
-        "Signup failed",
-        error?.errors?.[0]?.longMessage ||
-          error.message ||
-          "Something went wrong",
-      );
+      const clerkError = error?.errors?.[0];
+
+      if (clerkError?.code === "form_identifier_exists") {
+        setError("email", {
+          type: "server",
+          message: "This email is already registered",
+        });
+      } else {
+        Alert.alert(
+          "Signup failed",
+          clerkError?.longMessage || error.message || "Something went wrong",
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -115,43 +132,81 @@ const signup = () => {
           </View>
 
           <View className="mt-4">
-            <View className="flex-row items-center border border-light_border bg-white rounded-2xl px-4 mt-4">
-              <Feather name="user" size={20} color="#9CA3AF" />
-              <TextInput
-                placeholder="your name"
-                placeholderTextColor="#9CA3AF"
-                className="flex-1 py-5 ml-3 font-dm-medium text-black"
-              />
-            </View>
-            <View className="flex-row items-center border border-light_border bg-white rounded-2xl px-4 mt-4">
-              <Ionicons name="mail-outline" size={20} color="#9CA3AF" />
-              <TextInput
-                placeholder="you@email.com"
-                placeholderTextColor="#9CA3AF"
-                keyboardType="email-address"
-                autoCapitalize="none"
-                className="flex-1 py-5 ml-3 font-dm-medium text-black"
-              />
-            </View>
+            {[
+              {
+                name: "name",
+                placeholder: "your name",
+                icon: <Feather name="user" size={20} color="#9CA3AF" />,
+              },
+              {
+                name: "email",
+                placeholder: "you@email.com",
+                icon: (
+                  <Ionicons name="mail-outline" size={20} color="#9CA3AF" />
+                ),
+                keyboardType: "email-address",
+              },
+              {
+                name: "password",
+                placeholder: "Password",
+                icon: (
+                  <Ionicons
+                    name="lock-closed-outline"
+                    size={20}
+                    color="#9CA3AF"
+                  />
+                ),
+                secureTextEntry: true,
+              },
+              {
+                name: "confirmPassword",
+                placeholder: "Confirm Password",
+                icon: (
+                  <Ionicons
+                    name="lock-closed-outline"
+                    size={20}
+                    color="#9CA3AF"
+                  />
+                ),
+                secureTextEntry: true,
+              },
+            ].map((field) => (
+              <View key={field.name}>
+                <View
+                  key={field.name}
+                  className={`flex-row items-center bg-white rounded-2xl px-4 mt-4 border ${
+                    errors[field.name]
+                      ? "border-red-500"
+                      : "border-light_border"
+                  }`}
+                >
+                  {field.icon}
 
-            <View className="flex-row items-center border border-light_border bg-white rounded-2xl px-4 mt-4">
-              <Ionicons name="lock-closed-outline" size={20} color="#9CA3AF" />
-              <TextInput
-                placeholder="Password"
-                placeholderTextColor="#9CA3AF"
-                secureTextEntry
-                className="flex-1 py-5 ml-3 font-dm-medium text-black"
-              />
-            </View>
-            <View className="flex-row items-center border border-light_border bg-white rounded-2xl px-4 mt-4">
-              <Ionicons name="lock-closed-outline" size={20} color="#9CA3AF" />
-              <TextInput
-                placeholder="Confirm Password"
-                placeholderTextColor="#9CA3AF"
-                secureTextEntry
-                className="flex-1 py-5 ml-3 font-dm-medium text-black"
-              />
-            </View>
+                  <Controller
+                    control={control}
+                    name={field.name}
+                    render={({ field: { onChange, onBlur, value } }) => (
+                      <TextInput
+                        value={value}
+                        onChangeText={onChange}
+                        onBlur={onBlur}
+                        placeholder={field.placeholder}
+                        placeholderTextColor="#9CA3AF"
+                        keyboardType={field.keyboardType || "default"}
+                        autoCapitalize="none"
+                        secureTextEntry={field.secureTextEntry || false}
+                        className="flex-1 py-5 ml-3 font-dm-medium text-black"
+                      />
+                    )}
+                  />
+                </View>
+                {errors[field.name] && (
+                  <Text className="text-red-500 text-sm mt-2 ml-2 font-dm-medium">
+                    {errors[field.name].message}
+                  </Text>
+                )}
+              </View>
+            ))}
           </View>
 
           <TouchableOpacity
