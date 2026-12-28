@@ -18,7 +18,6 @@ export function useApiClient() {
 
       return config;
     });
-    console.log(client);
     return client;
   }, [getToken]);
 }

@@ -6,16 +6,16 @@ const moneySchema = z
 
 export const stepOneSchema = z.object({
   monthlyTakeHomeSalary: moneySchema,
-  usualSalaryDate: z.number().int().min(1).max(31),
+  usualSalaryDay: z.number().int().min(1).max(31),
 });
 
 export const stepTwoSchema = z
   .object({
     hasReceivedLatestSalary: z.boolean(),
     lastSalaryCreditDate: z.string().datetime().nullable().optional(),
-    currentAvailbleBalance: moneySchema.nullable().optional(),
+    currentAvailableBalance: moneySchema.nullable().optional(),
   })
-  .superRefine((date, ctx) => {
+  .superRefine((data, ctx) => {
     if (data.hasReceivedLatestSalary && !data.lastSalaryCreditDate) {
       ctx.addIssue({
         code: 'custom',

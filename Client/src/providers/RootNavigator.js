@@ -39,8 +39,7 @@ export default function RootNavigator() {
     );
   }
 
-  const onboardingComplete = user?.onboardingStatus === "COMPLETED";
-
+  const onboardingComplete = user?.data?.onboardingStatus === "COMPLETED";
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />

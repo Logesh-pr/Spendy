@@ -1,4 +1,3 @@
-import { success } from 'zod';
 import prisma from '../config/prisma.js';
 
 import {
@@ -58,7 +57,7 @@ export const saveStepOne = async (req, res, next) => {
         .json({ status: false, errors: validation.error.flatten() });
     }
 
-    const user = await findUser(authUserId);
+    const user = await findUser(req.authUserId);
 
     if (!user) {
       return res
@@ -96,7 +95,7 @@ export const saveStepOne = async (req, res, next) => {
         },
         data: {
           onboardingStatus: 'IN_PROGRESS',
-          onboardingStep: 2,
+          onboardingStep: Math.max(user.onboardingStep, 2),
         },
       });
 
@@ -137,7 +136,23 @@ export const saveStepTwo = async (req, res, next) => {
         code: 'ONBOARDING_ALREADY_COMPLETED',
       });
     }
+    const existingProfile = await prisma.financialProfile.findUnique({
+      where: {
+        userId: user.id,
+      },
+    });
 
+    if (
+      !existingProfile ||
+      existingProfile.monthlyTakeHomeSalary === null ||
+      existingProfile.usualSalaryDay === null
+    ) {
+      return res.status(409).json({
+        success: false,
+        code: 'PREVIOUS_STEP_INCOMPLETE',
+        message: 'Please complete salary details first',
+      });
+    }
     const {
       hasReceivedLatestSalary,
       lastSalaryCreditDate,
@@ -166,7 +181,7 @@ export const saveStepTwo = async (req, res, next) => {
           id: user.id,
         },
         data: {
-          onboardingStep: 3,
+          onboardingStep: Math.max(user.onboardingStep, 3),
         },
       });
 
@@ -208,7 +223,7 @@ export const completeOnboarding = async (req, res, next) => {
 
     if (
       !profile ||
-      !profile.monthlyTakeHomeSalary ||
+      profile.monthlyTakeHomeSalary === null ||
       profile.usualSalaryDay === null ||
       profile.hasReceivedLatestSalary === null ||
       (profile.hasReceivedLatestSalary && !profile.lastSalaryCreditDate)
