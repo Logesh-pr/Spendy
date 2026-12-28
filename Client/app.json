@@ -8,9 +8,11 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.loki.spendy"
     },
     "android": {
+      "package": "com.loki.spendy",
       "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -29,7 +31,8 @@
       "expo-secure-store",
       "expo-font",
       "expo-splash-screen",
-      "expo-image"
+      "expo-image",
+      "@clerk/expo-google-signin"
     ]
   }
 }

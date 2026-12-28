@@ -17,7 +17,8 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { signupSchema } from "../../src/schema/signup.schema";
-const signup = () => {
+import GoogleBtn from "../../src/components/ui/GoogleBtn";
+const signUp = () => {
   const router = useRouter();
   const { signUp } = useSignUp();
   const [loading, setLoading] = useState(false);
@@ -114,14 +115,7 @@ const signup = () => {
           <Text className="text-lg mt-2 text-light_muted_text font-dm-medium">
             Takes under a minute. No card needed.
           </Text>
-
-          <TouchableOpacity className="w-full px-2 py-5 rounded-2xl border border-light_border bg-white mt-12 flex-row justify-center items-center gap-2">
-            <Image
-              source={require("../../assets/logo/google_g.png")}
-              style={{ width: 18, height: 18 }}
-            />
-            <Text className="text-md  font-dm-medium">Sign up with google</Text>
-          </TouchableOpacity>
+          <GoogleBtn method="sign up with google" />
 
           <View className="mt-8 flex-row justify-center items-center gap-x-2">
             <View className="flex-1 border-b border-gray-300"></View>
@@ -238,4 +232,4 @@ const signup = () => {
   );
 };
 
-export default signup;
+export default signUp;

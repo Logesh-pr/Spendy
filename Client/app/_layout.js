@@ -8,6 +8,7 @@ import * as SplashScreen from "expo-splash-screen";
 
 //provider
 import AppProviders from "../src/providers/AppProviders";
+import RootNavigator from "../src/providers/RootNavigator";
 
 //context
 // import { ThemeProvider, useTheme } from "../context/ThemeContext";
@@ -57,14 +58,7 @@ export default function RootLayout() {
         edges={["top", "bottom"]}
       >
         <StatusBar style="dark" />
-        <Stack
-          screenOptions={{
-            headerShown: false,
-          }}
-        >
-          <Stack.Screen name="index" />
-          <Stack.Screen name="(auth)" />
-        </Stack>
+        <RootNavigator />
       </SafeAreaView>
     </AppProviders>
   );

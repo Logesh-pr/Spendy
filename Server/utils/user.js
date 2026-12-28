@@ -34,10 +34,9 @@ export const syncUser = async (clerkUserId) => {
       financialProfile: {
         create: {},
       },
-
-      include: {
-        financialProfile: true,
-      },
+    },
+    include: {
+      financialProfile: true,
     },
   });
 
