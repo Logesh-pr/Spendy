@@ -18,6 +18,46 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { signupSchema } from "../../src/schema/signup.schema";
 import GoogleBtn from "../../src/components/ui/GoogleBtn";
+
+const signupFields = [
+  {
+    name: "name",
+    placeholder: "your name",
+    icon: "user",
+    iconLibrary: "Feather",
+    keyboardType: "default",
+    autoCapitalize: "words",
+    secureTextEntry: false,
+  },
+  {
+    name: "email",
+    placeholder: "you@email.com",
+    icon: "mail-outline",
+    iconLibrary: "Ionicons",
+    keyboardType: "email-address",
+    autoCapitalize: "none",
+    secureTextEntry: false,
+  },
+  {
+    name: "password",
+    placeholder: "Password",
+    icon: "lock-closed-outline",
+    iconLibrary: "Ionicons",
+    keyboardType: "default",
+    autoCapitalize: "none",
+    secureTextEntry: true,
+  },
+  {
+    name: "confirmPassword",
+    placeholder: "Confirm Password",
+    icon: "lock-closed-outline",
+    iconLibrary: "Ionicons",
+    keyboardType: "default",
+    autoCapitalize: "none",
+    secureTextEntry: true,
+  },
+];
+
 const signUp = () => {
   const router = useRouter();
   const { signUp } = useSignUp();
@@ -30,7 +70,6 @@ const signUp = () => {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(signupSchema),
-
     mode: "onSubmit",
     reValidateMode: "onChange",
     defaultValues: {
@@ -87,6 +126,7 @@ const signUp = () => {
       setLoading(false);
     }
   };
+
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}
@@ -126,80 +166,48 @@ const signUp = () => {
           </View>
 
           <View className="mt-4">
-            {[
-              {
-                name: "name",
-                placeholder: "your name",
-                icon: <Feather name="user" size={20} color="#9CA3AF" />,
-              },
-              {
-                name: "email",
-                placeholder: "you@email.com",
-                icon: (
-                  <Ionicons name="mail-outline" size={20} color="#9CA3AF" />
-                ),
-                keyboardType: "email-address",
-              },
-              {
-                name: "password",
-                placeholder: "Password",
-                icon: (
-                  <Ionicons
-                    name="lock-closed-outline"
-                    size={20}
-                    color="#9CA3AF"
-                  />
-                ),
-                secureTextEntry: true,
-              },
-              {
-                name: "confirmPassword",
-                placeholder: "Confirm Password",
-                icon: (
-                  <Ionicons
-                    name="lock-closed-outline"
-                    size={20}
-                    color="#9CA3AF"
-                  />
-                ),
-                secureTextEntry: true,
-              },
-            ].map((field) => (
-              <View key={field.name}>
-                <View
-                  key={field.name}
-                  className={`flex-row items-center bg-white rounded-2xl px-4 mt-4 border ${
-                    errors[field.name]
-                      ? "border-red-500"
-                      : "border-light_border"
-                  }`}
-                >
-                  {field.icon}
+            {signupFields.map((field) => (
+              <Controller
+                key={field.name}
+                control={control}
+                name={field.name}
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <View>
+                    <View
+                      className={`flex-row items-center border bg-white rounded-2xl px-4 mt-4 ${
+                        errors[field.name]
+                          ? "border-red-500"
+                          : "border-light_border"
+                      }`}
+                    >
+                      {field.iconLibrary === "Feather" ? (
+                        <Feather name={field.icon} size={20} color="#9CA3AF" />
+                      ) : (
+                        <Ionicons name={field.icon} size={20} color="#9CA3AF" />
+                      )}
 
-                  <Controller
-                    control={control}
-                    name={field.name}
-                    render={({ field: { onChange, onBlur, value } }) => (
                       <TextInput
                         value={value}
                         onChangeText={onChange}
                         onBlur={onBlur}
                         placeholder={field.placeholder}
                         placeholderTextColor="#9CA3AF"
-                        keyboardType={field.keyboardType || "default"}
-                        autoCapitalize="none"
-                        secureTextEntry={field.secureTextEntry || false}
+                        keyboardType={field.keyboardType}
+                        autoCapitalize={field.autoCapitalize}
+                        secureTextEntry={field.secureTextEntry}
+                        autoCorrect={false}
                         className="flex-1 py-5 ml-3 font-dm-medium text-black"
                       />
+                    </View>
+
+                    {errors[field.name] && (
+                      <Text className="text-red-500 text-sm mt-2 ml-2 font-dm-medium">
+                        {errors[field.name].message}
+                      </Text>
                     )}
-                  />
-                </View>
-                {errors[field.name] && (
-                  <Text className="text-red-500 text-sm mt-2 ml-2 font-dm-medium">
-                    {errors[field.name].message}
-                  </Text>
+                  </View>
                 )}
-              </View>
+              />
             ))}
           </View>
 

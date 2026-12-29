@@ -4,6 +4,7 @@ import { useAuth } from "@clerk/expo";
 import { Pressable, Text } from "react-native";
 
 import { useMe } from "../../src/hooks/useMe";
+import Loader from "../components/ui/Loader";
 
 export default function RootNavigator() {
   const { isLoaded, isSignedIn } = useAuth();
@@ -16,11 +17,7 @@ export default function RootNavigator() {
   } = useMe(isLoaded && !!isSignedIn);
 
   if (!isLoaded || (isSignedIn && isPending)) {
-    return (
-      <View className="flex-1 items-center justify-center bg-light_background">
-        <ActivityIndicator size="medium" />
-      </View>
-    );
+    return <Loader />;
   }
 
   if (isSignedIn && isError) {

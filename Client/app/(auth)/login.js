@@ -11,26 +11,14 @@ import {
 } from "react-native";
 
 import React, { useState } from "react";
-import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useSignIn } from "@clerk/expo";
 
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import SignOutBtn from "../../src/components/ui/SignOutBtn";
 import GoogleBtn from "../../src/components/ui/GoogleBtn";
-// Login validation schema
-const loginSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .min(1, "Email is required")
-    .email("Please enter a valid email address"),
-
-  password: z.string().min(1, "Password is required"),
-});
+import { loginSchema } from "../../src/schema/login.schema";
 
 const loginFields = [
   {

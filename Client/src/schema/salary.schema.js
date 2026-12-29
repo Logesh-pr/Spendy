@@ -3,8 +3,15 @@ import { z } from "zod";
 export const salarySchema = z.object({
   monthlyTakeHomeSalary: z
     .string()
-    .regex(/^\d+(\.\d{1,2})?$/, "Enter a valid salary")
-    .refine((value) => Number(value) > 0, "Salary must be positive"),
+    .trim()
+    .regex(
+      /^[1-9]\d{3,5}(\.\d{1,2})?$/,
+      "Salary must be between 1,000 and 999,999",
+    )
+    .transform(Number),
 
-  usualSalaryDay: z.number().int().min(1).max(31),
+  usualSalaryDay: z
+    .string()
+    .regex(/^(?:[1-9]|[12]\d|3[01])$/, "Enter a day between 1 and 31")
+    .transform(Number),
 });
