@@ -91,6 +91,7 @@ export default function SalaryScreen() {
   }, [onboardingResponse, reset]);
 
   const onSubmit = (values) => {
+    console.log(values);
     saveSalaryMutate(values);
   };
 
@@ -138,7 +139,7 @@ export default function SalaryScreen() {
               </Text>
 
               <View
-                className={`flex-row items-center rounded-2xl border px-4 ${
+                className={`flex-row items-center rounded-2xl border px-4 bg-white ${
                   errors[field.name] ? "border-red-500" : "border-light_border"
                 }`}
               >
@@ -195,7 +196,7 @@ export default function SalaryScreen() {
             <Pressable
               disabled={isSaving}
               onPress={handleSubmit(onSubmit)}
-              className={`items-center rounded-2xl py-4 ${
+              className={`items-center rounded-full py-5 ${
                 isSaving ? "bg-light_text/60" : "bg-light_text"
               }`}
             >

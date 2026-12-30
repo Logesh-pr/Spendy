@@ -32,7 +32,8 @@
       "expo-font",
       "expo-splash-screen",
       "expo-image",
-      "@clerk/expo-google-signin"
+      "@clerk/expo-google-signin",
+      "@react-native-community/datetimepicker"
     ]
   }
 }
