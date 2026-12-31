@@ -107,6 +107,7 @@ export default function FinancialPositionScreen() {
   }, [getFinancialPositionData, reset]);
 
   const onSubmit = (values) => {
+    console.log("hi", values);
     const payload = {
       hasReceivedLatestSalary: values.hasReceivedLatestSalary,
 
@@ -115,7 +116,7 @@ export default function FinancialPositionScreen() {
           ? null
           : values.currentAvailableBalance.trim(),
     };
-
+    console.log(payload);
     saveFinancialPositionMutate(payload);
   };
 

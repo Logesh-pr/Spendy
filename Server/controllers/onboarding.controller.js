@@ -158,7 +158,7 @@ export const saveStepTwo = async (req, res, next) => {
       lastSalaryCreditDate,
       currentAvailableBalance,
     } = validation.data;
-
+    console.log(validation.data);
     const profile = await prisma.$transaction(async (tx) => {
       const savedProfile = await tx.financialProfile.update({
         where: {
