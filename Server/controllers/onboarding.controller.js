@@ -153,12 +153,8 @@ export const saveStepTwo = async (req, res, next) => {
         message: 'Please complete salary details first',
       });
     }
-    const {
-      hasReceivedLatestSalary,
-      lastSalaryCreditDate,
-      currentAvailableBalance,
-    } = validation.data;
-    console.log(validation.data);
+    const { hasReceivedLatestSalary, currentAvailableBalance } =
+      validation.data;
     const profile = await prisma.$transaction(async (tx) => {
       const savedProfile = await tx.financialProfile.update({
         where: {
@@ -167,10 +163,6 @@ export const saveStepTwo = async (req, res, next) => {
 
         data: {
           hasReceivedLatestSalary,
-
-          lastSalaryCreditDate: hasReceivedLatestSalary
-            ? new Date(lastSalaryCreditDate)
-            : null,
 
           currentAvailableBalance: currentAvailableBalance ?? null,
         },

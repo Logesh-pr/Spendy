@@ -52,7 +52,7 @@ export const useSaveFinancialPosition = () => {
         queryKey: ["onboarding"],
       });
 
-      router.replace("/");
+      router.replace("/(onboarding)/review");
     },
   });
 };

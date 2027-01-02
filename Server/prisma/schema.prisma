@@ -40,7 +40,6 @@ model FinancialProfile {
   monthlyTakeHomeSalary Decimal? @db.Decimal(12,2)
   usualSalaryDay Int?
   hasReceivedLatestSalary Boolean ?
-  lastSalaryCreditDate DateTime?
   currentAvailableBalance Decimal? @db.Decimal(12,2) 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

@@ -107,7 +107,6 @@ export default function FinancialPositionScreen() {
   }, [getFinancialPositionData, reset]);
 
   const onSubmit = (values) => {
-    console.log("hi", values);
     const payload = {
       hasReceivedLatestSalary: values.hasReceivedLatestSalary,
 
@@ -116,7 +115,6 @@ export default function FinancialPositionScreen() {
           ? null
           : values.currentAvailableBalance.trim(),
     };
-    console.log(payload);
     saveFinancialPositionMutate(payload);
   };
 
@@ -182,10 +180,7 @@ export default function FinancialPositionScreen() {
                           return (
                             <Pressable
                               key={option.label}
-                              onPress={() => {
-                                saveFinancialPositionReset();
-                                onChange(option.value);
-                              }}
+                              onPress={() => onChange(option.value)}
                               className={`flex-1 flex-row items-center justify-center rounded-2xl border py-4 ${
                                 isSelected
                                   ? "bg-accent border-transparent"
@@ -264,7 +259,9 @@ export default function FinancialPositionScreen() {
           <View className="mt-auto pt-5">
             <Pressable
               disabled={isSaveFinancialPositionLoading}
-              onPress={handleSubmit(onSubmit)}
+              onPress={handleSubmit(onSubmit, (formErrors) => {
+                console.log("Validation failed:", formErrors);
+              })}
               className={`items-center rounded-full py-5 ${
                 isSaveFinancialPositionLoading
                   ? "bg-light_text/70"

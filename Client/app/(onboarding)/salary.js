@@ -21,6 +21,7 @@ import {
 } from "../../src/hooks/useOnboardingQuery";
 import Loader from "../../src/components/ui/Loader";
 import Error from "../../src/components/ui/Error";
+import KeyboardAvoidView from "../../src/screens/KeyboardAvoidView";
 
 const salaryFields = [
   {
@@ -108,113 +109,105 @@ export default function SalaryScreen() {
   }
 
   return (
-    <KeyboardAvoidingView
-      className="flex-1 bg-light_background"
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
-    >
-      <ScrollView
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ flexGrow: 1 }}
-      >
-        <View className="flex-1 px-6 py-8">
-          <View className="mb-10">
-            <Text className="text-sm font-dm-medium text-accent">
-              STEP 01 OF 03
+    <KeyboardAvoidView>
+      <View className="flex-1 px-6 py-8">
+        <View className="mb-10">
+          <Text className="text-sm font-dm-medium text-accent">
+            STEP 01 OF 03
+          </Text>
+
+          <Text className="mt-4 text-3xl text-light_text font-bricolage-extrabold">
+            Let's set up your salary
+          </Text>
+
+          <Text className="mt-3 text-base  text-light_muted_text font-dm-medium">
+            Tell us about your monthly income so we can help you understand your
+            finances.
+          </Text>
+        </View>
+
+        {salaryFields.map((field) => (
+          <View key={field.name} className={field.containerClassName}>
+            <Text className="mb-2 text-md text-light_text font-dm-bold">
+              {field.label}
             </Text>
 
-            <Text className="mt-4 text-3xl text-light_text font-bricolage-extrabold">
-              Let's set up your salary
-            </Text>
-
-            <Text className="mt-3 text-base  text-light_muted_text font-dm-medium">
-              Tell us about your monthly income so we can help you understand
-              your finances.
-            </Text>
-          </View>
-
-          {salaryFields.map((field) => (
-            <View key={field.name} className={field.containerClassName}>
-              <Text className="mb-2 text-md text-light_text font-dm-bold">
-                {field.label}
-              </Text>
-
-              <View
-                className={`flex-row items-center rounded-2xl border px-4 bg-white ${
-                  errors[field.name] ? "border-red-500" : "border-light_border"
-                }`}
-              >
-                {field.prefix && (
-                  <Text className="mr-3 text-xl font-semibold text-gray-500">
-                    {field.prefix}
-                  </Text>
-                )}
-
-                <Controller
-                  control={control}
-                  name={field.name}
-                  render={({ field: { onChange, onBlur, value } }) => (
-                    <TextInput
-                      className="flex-1 py-4 text-lg font-semibold text-gray-900"
-                      placeholder={field.placeholder}
-                      placeholderTextColor="#9CA3AF"
-                      keyboardType={field.keyboardType}
-                      maxLength={field.maxLength}
-                      value={value}
-                      onChangeText={(text) => {
-                        resetMutation();
-                        onChange(text);
-                      }}
-                      onBlur={onBlur}
-                    />
-                  )}
-                />
-
-                {field.suffix && (
-                  <Text className="text-sm font-dm-medium text-light_muted_text">
-                    {field.suffix}
-                  </Text>
-                )}
-              </View>
-
-              {errors[field.name] && (
-                <Text className="mt-2 text-sm text-red-500">
-                  {errors[field.name].message}
-                </Text>
-              )}
-
-              <Text className="mt-2 text-xs font-dm-medium text-light_muted_text">
-                {field.helperText}
-              </Text>
-            </View>
-          ))}
-
-          {isSaveSalaryError && (
-            <Text className="mb-4 text-sm text-red-500">{apiError}</Text>
-          )}
-
-          <View className="mt-auto pt-5">
-            <Pressable
-              disabled={isSaving}
-              onPress={handleSubmit(onSubmit)}
-              className={`items-center rounded-full py-5 ${
-                isSaving ? "bg-light_text/60" : "bg-light_text"
+            <View
+              className={`flex-row items-center rounded-2xl border px-4 bg-white ${
+                errors[field.name] ? "border-red-500" : "border-light_border"
               }`}
             >
-              {isSaving ? (
-                <ActivityIndicator color="#FFFFFF" />
-              ) : (
-                <Text className="text-base font-semibold font-dm-bold text-white">
-                  Continue
+              {field.prefix && (
+                <Text className="mr-3 text-xl font-semibold text-gray-500">
+                  {field.prefix}
                 </Text>
               )}
-            </Pressable>
 
-            <Text className="mt-4 text-center text-xs font-dm-medium text-light_muted_text">
-              Your financial information is securely stored.
+              <Controller
+                control={control}
+                name={field.name}
+                render={({ field: { onChange, onBlur, value } }) => (
+                  <TextInput
+                    className="flex-1 py-4 text-lg font-semibold text-gray-900"
+                    placeholder={field.placeholder}
+                    placeholderTextColor="#9CA3AF"
+                    keyboardType={field.keyboardType}
+                    maxLength={field.maxLength}
+                    value={value}
+                    onChangeText={(text) => {
+                      resetMutation();
+                      onChange(text);
+                    }}
+                    onBlur={onBlur}
+                  />
+                )}
+              />
+
+              {field.suffix && (
+                <Text className="text-sm font-dm-medium text-light_muted_text">
+                  {field.suffix}
+                </Text>
+              )}
+            </View>
+
+            {errors[field.name] && (
+              <Text className="mt-2 text-sm text-red-500">
+                {errors[field.name].message}
+              </Text>
+            )}
+
+            <Text className="mt-2 text-xs font-dm-medium text-light_muted_text">
+              {field.helperText}
             </Text>
           </View>
+        ))}
+
+        {isSaveSalaryError && (
+          <Text className="mb-4 text-sm text-red-500">{apiError}</Text>
+        )}
+
+        <View className="mt-auto pt-5">
+          <Pressable
+            disabled={isSaving}
+            onPress={handleSubmit(onSubmit)}
+            className={`items-center rounded-full py-5 ${
+              isSaving ? "bg-light_text/60" : "bg-light_text"
+            }`}
+          >
+            {isSaving ? (
+              <ActivityIndicator color="#FFFFFF" />
+            ) : (
+              <Text className="text-base font-semibold font-dm-bold text-white">
+                Continue
+              </Text>
+            )}
+          </Pressable>
+
+          <Text className="mt-4 text-center text-xs font-dm-medium text-light_muted_text">
+            Your financial information is securely stored.
+          </Text>
         </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+      </View>
+    </KeyboardAvoidView>
   );
 }
